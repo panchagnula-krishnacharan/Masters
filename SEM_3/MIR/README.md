@@ -9,6 +9,34 @@ industry/regulatory documents.
 > annotation files manually from the dataset repository and place them in the
 > local layout shown below. This code-only bundle does not include a downloader.
 
+## Folder structure
+
+```text
+MIR CODE ONLY/
+├── README.md
+├── requirements.txt
+├── app/
+│   └── streamlit_app.py
+├── scripts/                          # build, evaluation and report scripts
+├── src/
+│   └── finlegal_ir/                  # nine retrieval/metrics modules
+├── tests/
+│   └── test_core.py
+├── report/                           # template, results, figures
+└── data/                             # NOT INCLUDED [you can download it from the given link]
+    ├── raw/
+    │   └── mmdocir/
+    │       ├── parquet/              # the parquet files
+    │       └── annotations_top1_negative/
+    ├── processed/                    # docs, queries, pages, OCR
+    ├── indexes/                      # sparse, dense and CLIP indexes
+    └── queries/                      # custom_queries.jsonl
+```
+
+The six files under `data/raw/mmdocir/` are the only files you download
+manually. Everything under `data/processed/`, `data/indexes/`, and
+`data/queries/` is produced by the build commands below.
+
 ## Corpus
 
 | Shard | Pages | Queries | Role |
