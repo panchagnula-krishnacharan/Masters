@@ -1,0 +1,33 @@
+# Core numeric / data
+numpy>=1.26
+pandas>=2.2
+pyarrow>=16
+Pillow>=10.4
+scipy>=1.13
+tqdm>=4.66
+
+# Dataset access
+huggingface_hub>=0.26
+datasets>=3.0
+
+# Models (CPU)
+torch>=2.7
+transformers>=4.46
+sentence-transformers>=3.3
+
+# NLP
+snowballstemmer>=2.2
+nltk>=3.9
+
+# OCR (Windows built-in)
+winocr>=0.0.15 ; platform_system == "Windows"
+
+# Evaluation / reporting
+matplotlib>=3.9
+tabulate>=0.9
+
+# Demo
+streamlit>=1.41
+
+# Tests
+pytest>=8.0
