@@ -6,6 +6,8 @@ __pycache__/
 data/raw/
 data/processed/
 data/indexes/
+data/nltk_data/
+data/verification/
 report/results/*.csv
 report/results/runs.json
 report/results/*_partial.json

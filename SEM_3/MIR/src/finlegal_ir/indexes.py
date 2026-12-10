@@ -133,7 +133,7 @@ class BM25:
 
     def search(self, query_tokens: list[str], top_k: int = 10) -> list[tuple[int, float]]:
         scores = defaultdict(float)
-        for term in set(query_tokens):
+        for term in dict.fromkeys(query_tokens):
             docs = self.inv.postings.get(term)
             if not docs:
                 continue

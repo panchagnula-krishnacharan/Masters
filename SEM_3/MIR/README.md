@@ -9,6 +9,47 @@ industry/regulatory documents.
 > annotation files manually from the dataset repository and place them in the
 > local layout shown below. This code-only bundle does not include a downloader.
 
+## Phase 1 — Classical retrieval
+
+Run Phase 1 from the project root with Python 3.10 or later. The demo uses seven
+synthetic financial and legal pages and needs only NLTK and its English
+stopwords.
+
+```powershell
+python -m pip install "nltk>=3.9"
+python -m nltk.downloader -d data/nltk_data stopwords
+python scripts/phase1_search.py --demo --top-k 3
+```
+
+The demo compares TF-IDF and BM25 on two original queries, then runs a Boolean
+expression and the required cash-flow phrase query. The assignment write-up
+records the methods and results in [report/phase1.md](report/phase1.md).
+
+For the full MMDocIR corpus, use the file placement below. Install
+`pyarrow`, `Pillow`, `tqdm`, `winocr` and `datasets` in the same Python
+environment as NLTK. With the English Windows OCR language pack available,
+run each command after the preceding one succeeds.
+
+```powershell
+python scripts/extract_pages.py
+python scripts/ocr_pages.py
+python scripts/build_corpus.py
+python scripts/build_text_indexes.py
+python scripts/phase1_search.py --top-k 5
+```
+
+`phase1_search.py` reads `data/processed/docs.jsonl` by default and builds
+the two lexical indexes in memory. `build_text_indexes.py` also writes the
+indexes to the team's `data/indexes/` layout for the app and later phases. Use
+`--docs path/to/pages.jsonl` for an alternate text corpus with `doc_id` and
+`text` in each record. A corpus that has already been through OCR can go straight
+to search.
+
+```powershell
+python scripts/phase1_search.py --method bm25 --query 'supplier indemnity after material breach'
+python scripts/phase1_search.py --method boolean --query '"consolidated statements of cash flows"'
+```
+
 ## Folder structure
 
 ```text

@@ -6,7 +6,7 @@ import re
 from .indexes import InvertedIndex, PositionalIndex
 from .preprocess import Preprocessor
 
-TOKEN_RE = re.compile(r'"(?:[^"\\]|\\.)*"|\(|\)|\bAND\b|\bOR\b|\bNOT\b|[^\s()]+', re.IGNORECASE)
+TOKEN_RE = re.compile(r'"[^"]*"|[()]|[^\s()"]+|"')
 
 
 class BooleanRetriever:
@@ -18,6 +18,10 @@ class BooleanRetriever:
 
     def search(self, query: str) -> list[int]:
         tokens = TOKEN_RE.findall(query)
+        if not tokens:
+            return []
+        if '"' in tokens:
+            raise ValueError("unclosed quote")
         self.tokens = tokens
         self.i = 0
         result = self._or()
@@ -59,6 +63,9 @@ class BooleanRetriever:
         return self._atom()
 
     def _atom(self) -> set[int]:
+        next_token = self._peek()
+        if next_token is None or next_token == ")" or next_token.upper() in {"AND", "OR"}:
+            raise ValueError(f"expected a search term, phrase, or group; found {next_token or 'end of query'}")
         tok = self._take()
         if tok == "(":
             val = self._or()
@@ -72,4 +79,4 @@ class BooleanRetriever:
         term = self.prep.tokens(tok)
         if not term:
             return set()
-        return self.inv.docs_with(term[0])
+        return set.intersection(*(self.inv.docs_with(word) for word in term))
